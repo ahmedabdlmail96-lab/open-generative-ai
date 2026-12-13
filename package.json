@@ -1,6 +1,7 @@
 {
   "name": "zanova-studio",
   "description": "Open-source alternative to HF AI — AI image, video, cinema and lip sync studio",
+  "author": "Zanova",
   "homepage": "https://github.com/Anil-matcha/Open-Generative-AI",
   "private": true,
   "version": "2.1.0",
