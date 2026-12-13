@@ -2,22 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  background: #050505;
+  background: #022420;
   color: white;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 :root {
-  --color-primary: #22d3ee;
-  --bg-app: #030303;
-  --bg-panel: #0a0a0a;
-  --bg-card: #111111;
+  --color-primary: #04BF9D;
+  --bg-app: #022420;
+  --bg-panel: #03403A;
+  --bg-card: #0A4B45;
   --border-color: rgba(255,255,255,0.05);
   --border-radius-xl: 0.75rem;
   --glass-bg: rgba(255, 255, 255, 0.03);
@@ -62,7 +62,7 @@ body {
 /* ---- Light theme (opt-in via data-theme="light"; dark is the default) ---- */
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg-app: #f6f7f9;
+  --bg-app: #FDF6EC;
   --bg-panel: #ffffff;
   --bg-card: #ffffff;
   --border-color: rgba(0, 0, 0, 0.08);
@@ -71,20 +71,20 @@ body {
 }
 
 [data-theme="light"] body {
-  background: #f6f7f9;
-  color: #111113;
+  background: #FDF6EC;
+  color: #262626;
 }
 
 /* Background surfaces */
 [data-theme="light"] .bg-app-bg,
 [data-theme="light"] .bg-black,
-[data-theme="light"] .bg-\[\#050505\],
-[data-theme="light"] .bg-\[\#030303\] {
-  background-color: #f6f7f9 !important;
+[data-theme="light"] .bg-\[\#022420\],
+[data-theme="light"] .bg-\[\#022420\] {
+  background-color: #FDF6EC !important;
 }
 
 [data-theme="light"] .bg-panel-bg,
-[data-theme="light"] .bg-\[\#0a0a0a\],
+[data-theme="light"] .bg-\[\#03403A\],
 [data-theme="light"] .bg-\[\#0a0a0b\],
 [data-theme="light"] .bg-\[\#0a0a0b\]\/80,
 [data-theme="light"] .bg-\[\#0a0a0b\]\/95,
@@ -93,10 +93,10 @@ body {
 }
 
 [data-theme="light"] .bg-card-bg,
-[data-theme="light"] .bg-\[\#141414\],
-[data-theme="light"] .bg-\[\#111111\],
-[data-theme="light"] .bg-\[\#121215\],
-[data-theme="light"] .bg-\[\#121215\]\/95 {
+[data-theme="light"] .bg-\[\#0A4B45\],
+[data-theme="light"] .bg-\[\#0A4B45\],
+[data-theme="light"] .bg-\[\#033A34\],
+[data-theme="light"] .bg-\[\#033A34\]\/95 {
   background-color: #ffffff !important;
 }
 
@@ -251,7 +251,7 @@ body {
 
 /* Secondary & Muted text */
 [data-theme="light"] .text-secondary {
-  color: #52525b !important;
+  color: #6B8A84 !important;
 }
 
 [data-theme="light"] .text-muted {
@@ -264,7 +264,7 @@ body {
 
 /* Active navigation badge & pills */
 [data-theme="light"] a[aria-current="page"],
-[data-theme="light"] a.bg-\[\#22d3ee\]\/12 {
+[data-theme="light"] a.bg-\[\#04BF9D\]\/12 {
   background-color: rgba(6, 182, 212, 0.12) !important;
   border-color: rgba(6, 182, 212, 0.25) !important;
 }
@@ -304,7 +304,7 @@ body {
 
 /* 3. Layers Studio (/studio/layers) Light Theme */
 [data-theme="light"] .bg-\[\#121318\] {
-  background-color: #f6f7f9 !important;
+  background-color: #FDF6EC !important;
   color: #111113 !important;
 }
 
@@ -380,7 +380,7 @@ body {
 }
 
 [data-theme="light"] .text-gray-500 {
-  color: #52525b !important;
+  color: #6B8A84 !important;
 }
 
 [data-theme="light"] .text-gray-600 {
@@ -388,7 +388,7 @@ body {
 }
 
 [data-theme="light"] .text-gray-700 {
-  color: #52525b !important;
+  color: #6B8A84 !important;
 }
 
 /* Bottom custom prompt bar */
@@ -421,7 +421,7 @@ body {
 }
 
 /* 5. Motion Control Studio (/studio/motion-control) Hero Title & Inputs */
-[data-theme="light"] .from-white.via-\[\#22d3ee\].to-white {
+[data-theme="light"] .from-white.via-\[\#04BF9D\].to-white {
   --tw-gradient-from: #09090b var(--tw-gradient-from-position) !important;
   --tw-gradient-to: #09090b var(--tw-gradient-to-position) !important;
   --tw-gradient-stops: var(--tw-gradient-from), #0891b2 var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
@@ -478,7 +478,7 @@ body {
 
 [data-theme="light"] .audio-dropdown-panel button span.text-zinc-300,
 [data-theme="light"] .bg-\[\#161618\] button span.text-zinc-300 {
-  color: #52525b !important;
+  color: #6B8A84 !important;
 }
 
 [data-theme="light"] .audio-dropdown-panel button.text-primary,
@@ -541,7 +541,7 @@ body {
 }
 
 [data-theme="light"] .text-zinc-400 {
-  color: #52525b !important;
+  color: #6B8A84 !important;
 }
 
 [data-theme="light"] .text-zinc-500,
@@ -612,7 +612,7 @@ body {
 }
 
 /* Card base background in light mode */
-[data-theme="light"] .aspect-\[4\/5\] > div.bg-\[\#0a0a0a\],
+[data-theme="light"] .aspect-\[4\/5\] > div.bg-\[\#03403A\],
 [data-theme="light"] .aspect-\[4\/5\] > div {
   background-color: #111114 !important;
   border-color: rgba(0, 0, 0, 0.08) !important;

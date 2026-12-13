@@ -1,29 +1,29 @@
 :root {
   /* Brand Colors */
-  --color-primary: #22d3ee;
+  --color-primary: #04BF9D;
   /* Electric Cyan */
-  --color-primary-hover: #06b6d4;
-  --color-accent: #a855f7;
+  --color-primary-hover: #039C80;
+  --color-accent: #F2CA99;
   /* Creative Purple */
-  --color-accent-hover: #9333ea;
+  --color-accent-hover: #E0B585;
   --color-danger: #ef4444;
 
   /* Backgrounds - Strict Dark Mode */
-  --bg-app: #050505;
+  --bg-app: #022420;
   /* Deepest Black */
-  --bg-panel: #0a0a0a;
+  --bg-panel: #03403A;
   /* Panel Background */
-  --bg-card: #141414;
+  --bg-card: #0A4B45;
   /* Card/Input Background */
   --bg-glass: rgba(10, 10, 10, 0.8);
 
   /* Text */
   --text-primary: #ffffff;
-  --text-secondary: #a1a1aa;
-  --text-muted: #52525b;
+  --text-secondary: #A8C4BE;
+  --text-muted: #6B8A84;
 
   /* UI Elements */
-  --border-color: #27272a;
+  --border-color: #0F5C53;
   --border-light: rgba(255, 255, 255, 0.1);
 
   --border-radius-sm: 6px;
@@ -36,7 +36,7 @@
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
-  --shadow-glow: 0 0 20px rgba(176, 251, 93, 0.4);
+  --shadow-glow: 0 0 20px rgba(4, 191, 157, 0.4);
   --shadow-glow-accent: 0 0 20px rgba(168, 85, 247, 0.4);
   --backdrop-blur: blur(20px);
 
@@ -45,5 +45,5 @@
   --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
 
   /* Typography */
-  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
 }
