@@ -69,6 +69,17 @@ partial left over from an interrupted run is safe to keep; if a `.part` ends up 
 decoded and sampled, and a uniform (blank) frame triggers one retry with `--backend cpu`. If that is blank too, the
 user gets a "model does not fit in memory" error instead of a white square.
 
+**Free RAM decides everything.** Measured on the 7.7 GB i5-13420H / UHD laptop, DreamShaper 8 at 512×512 / 20
+steps:
+
+| Machine state | Sampling | VAE decode | Total |
+|---|---|---|---|
+| idle (≈3.8 GB free) | 166 s | 18 s | **3.1 min** |
+| Chrome + `npm run dev` + the app open | 1886 s | 479 s | **39.5 min** |
+
+Same files, same flags. If local generation suddenly crawls or writes a white frame, close other apps before
+touching the model.
+
 ---
 
 ## 3. Hosted path: MuAPI key
