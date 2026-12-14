@@ -14,7 +14,7 @@ module.exports = {
         22: "5.5rem",
       },
       fontFamily: {
-        sans: ["Plus Jakarta Sans", "Inter", "var(--font-inter)", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
+        sans: ["TBJ Cinea Sans", "Plus Jakarta Sans", "Inter", "var(--font-inter)", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
       },
       colors: {
         'app-bg': '#022420',

@@ -4,16 +4,37 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
+/* ── Zanova brand type ────────────────────────────────────────────────────────
+   Drop the real font files into public/fonts/ (filenames in public/fonts/README.md).
+   The stack puts the brand faces first and Plus Jakarta Sans behind them, so
+   while a file is missing the @font-face simply fails to load and the next
+   family in the list renders — no fallback code, no broken layout.
+   Run `node scripts/brand-fonts.js` to see which files are still missing.     */
+
+@font-face { font-family: 'TBJ Cinea Sans'; src: url('/fonts/TBJCineaSans-Light.woff2') format('woff2'), url('/fonts/TBJCineaSans-Light.woff') format('woff'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'TBJ Cinea Sans'; src: url('/fonts/TBJCineaSans-Regular.woff2') format('woff2'), url('/fonts/TBJCineaSans-Regular.woff') format('woff'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'TBJ Cinea Sans'; src: url('/fonts/TBJCineaSans-Medium.woff2') format('woff2'), url('/fonts/TBJCineaSans-Medium.woff') format('woff'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'TBJ Cinea Sans'; src: url('/fonts/TBJCineaSans-SemiBold.woff2') format('woff2'), url('/fonts/TBJCineaSans-SemiBold.woff') format('woff'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'TBJ Cinea Sans'; src: url('/fonts/TBJCineaSans-Bold.woff2') format('woff2'), url('/fonts/TBJCineaSans-Bold.woff') format('woff'); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* Kurdish / Arabic — only used once RTL UI work starts (see HANDOFF.md §5). */
+@font-face { font-family: 'HS Ishraq'; src: url('/fonts/HSIshraq-Light.woff2') format('woff2'), url('/fonts/HSIshraq-Light.woff') format('woff'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'HS Ishraq'; src: url('/fonts/HSIshraq-Regular.woff2') format('woff2'), url('/fonts/HSIshraq-Regular.woff') format('woff'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'HS Ishraq'; src: url('/fonts/HSIshraq-Medium.woff2') format('woff2'), url('/fonts/HSIshraq-Medium.woff') format('woff'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'HS Ishraq'; src: url('/fonts/HSIshraq-Bold.woff2') format('woff2'), url('/fonts/HSIshraq-Bold.woff') format('woff'); font-weight: 700; font-style: normal; font-display: swap; }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   background: #022420;
   color: white;
-  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'TBJ Cinea Sans', 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 :root {
+  --font-brand: 'TBJ Cinea Sans', 'Plus Jakarta Sans', sans-serif;
+  --font-arabic: 'HS Ishraq', 'TBJ Cinea Sans', sans-serif;
   --color-primary: #04BF9D;
   --bg-app: #022420;
   --bg-panel: #03403A;

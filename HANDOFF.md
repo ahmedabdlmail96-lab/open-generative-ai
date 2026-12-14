@@ -93,13 +93,20 @@ npm install
 - Name: `Zanova Studio`, `appId com.zanova.studio`, window/installer titles, i18n strings.
 - Logo: official Kufic SVGs from the brand kit in `public/brand/`, wired into the app header and key screen.
 - Icons: `app/icon.png`, `build/icon.png`, `public/favicon.png` (1200×1200 from the kit).
-- Type: `Plus Jakarta Sans` substituted for **TBJ Cinea Sans**, which was **not supplied** — the PDF has the
-  fonts outlined, not embedded, so they could not be extracted. When the real font files arrive, drop them in
-  `public/fonts/`, add an `@font-face` block to `app/globals.css`, and update the family in
-  `app/layout.js`, `index.html`, `tailwind.config.js`, `packages/studio/tailwind.config.js`,
-  `src/styles/variables.css`.
-- Kurdish/Arabic (`HS Ishraq`) is **not** wired up. If Zanova needs Sorani UI, that means RTL layout support
-  plus the Ishraq font — a separate piece of work, not a colour swap.
+- Type: the kit's **TBJ Cinea Sans** and **HS Ishraq** were **not supplied as font files** — the PDF has them
+  outlined, not embedded, so nothing could be extracted. `Plus Jakarta Sans` renders in their place and the app
+  is already wired for the swap:
+  - `app/globals.css` carries `@font-face` rules for Cinea 300/400/500/600/700 and Ishraq 300/400/500/700,
+    with `'TBJ Cinea Sans'` first in the `body` stack, `--font-brand` / `--font-arabic` tokens, and Plus Jakarta
+    behind it as the fallback. A missing file fails silently — the browser just uses the next family.
+  - `tailwind.config.js`, `packages/studio/tailwind.config.js` and `src/styles/variables.css` list the same stack.
+  - `public/fonts/README.md` names the exact files expected.
+  - `node scripts/brand-fonts.js --from <folder>` copies whatever fonts arrive under the canonical names and
+    rewrites the `@font-face` `src` if they are `.otf`/`.ttf`; `node scripts/brand-fonts.js` alone reports what is
+    still missing. Verified working end-to-end with stand-in files, then reverted.
+- Kurdish/Arabic (`HS Ishraq`) has its `@font-face` rules in place but is **not** applied to any UI: that needs RTL
+  layout support, which is a separate piece of work, not a colour swap.
+
 
 ## 6. Not done / open items
 
