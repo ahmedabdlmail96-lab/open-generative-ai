@@ -1,4 +1,4 @@
-const { app, BrowserWindow, shell, dialog } = require('electron');
+const { app, BrowserWindow, shell, dialog, Menu, nativeTheme } = require('electron');
 const path = require('path');
 const { register: registerLocalInference } = require('./lib/localInference');
 const { register: registerWan2gp } = require('./lib/wan2gpProvider');
@@ -40,6 +40,13 @@ function createWindow() {
         ...(isMac ? { titleBarStyle: 'hiddenInset' } : {}),
         backgroundColor: '#022420',
         icon: path.join(__dirname, '../build/icon.png'),
+        titleBarStyle: 'hidden',
+        titleBarOverlay: {
+            color: '#022420',
+            symbolColor: '#E8F6F2',
+            height: 34,
+        },
+        autoHideMenuBar: true,
         show: false,
         title: 'Zanova Studio',
     });
@@ -52,6 +59,23 @@ function createWindow() {
 
     mainWindow.webContents.on('did-fail-load', (event, code, desc) => {
         console.error('did-fail-load:', code, desc);
+    });
+
+    // With titleBarStyle 'hidden' the page owns the top strip, so reserve room for
+    // the caption buttons and give that strip a drag region.
+    mainWindow.webContents.on('did-finish-load', () => {
+        mainWindow.webContents.insertCSS(`
+            #app { padding-top: 34px; height: 100vh; box-sizing: border-box; }
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0; left: 0; right: 0;
+                height: 34px;
+                background: #000000;
+                -webkit-app-region: drag;
+                z-index: 2147483647;
+            }
+        `).catch((err) => console.error('failed to inject title bar CSS:', err));
     });
 
     mainWindow.webContents.setWindowOpenHandler(({ url }) => {
@@ -69,6 +93,10 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
+    // Native menu bar is upstream chrome and renders white against the forest UI.
+    Menu.setApplicationMenu(null);
+    nativeTheme.themeSource = 'dark';
+
     createWindow();
 
     try {
