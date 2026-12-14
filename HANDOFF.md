@@ -23,9 +23,13 @@ All changes are committed on the local branch `zanova-brand`.
 
 ## 2. Free path: local models (the reason for the better GPU)
 
-Local inference is **desktop app only**; the web build cannot reach it.
+Local inference is **desktop app only**; the web build cannot reach it, and the tab is not merely disabled —
+it is absent. `isLocalAIAvailable()` in `src/lib/localInferenceClient.js` checks `window.localAI.isElectron`,
+which only the Electron preload injects, so in a browser at `localhost:3000` there is no **Local Models** tab
+in Settings and no **⚡ Local** toggle in Image Studio. Open the installed app to see them.
 
-**Settings → Local Models → install the sd.cpp engine** (one click, downloaded in-app), then download a model.
+**Settings (gear) → Local Models → install the sd.cpp engine** (one click, downloaded in-app), then download a model.
+The tab and its model cards are there before the engine is installed; the engine bar just shows an Install button.
 
 Rough guide by VRAM:
 
@@ -99,7 +103,30 @@ npm install
 
 ## 6. Not done / open items
 
-- Nothing pushed to GitHub. Branch `zanova-brand` exists only on the build machine.
 - The MuAPI key gate is still the first screen. For a client-facing tool it should be Zanova-owned credentials
   (server-side key or your own billing) rather than exposing a third-party provider.
 - Installer is unsigned; Smart App Control will block it on machines where it is enforced.
+
+## 7. Source of truth
+
+Pushed to GitHub on 2026-12-14 — branch `zanova-brand` (not the default `main`):
+
+```powershell
+git clone -b zanova-brand --recurse-submodules https://github.com/ahmedabdlmail96-lab/open-generative-ai.git
+```
+
+Commits: `1ae82a9` brand identity, `acecbcd` installer/build, `848e555` submodule palette,
+`985d8c1` submodule pointers. The default branch stays a clean mirror of upstream v2.1.0, so upstream
+updates remain a plain `git merge upstream/main`.
+
+Two submodules were modified for the palette, and neither upstream repo allows pushes, so both were forked
+and `.gitmodules` now points at the forks (each keeps the original as a remote named `upstream`):
+
+| Path | Fork (origin) | Upstream |
+|---|---|---|
+| `packages/Open-Poe-AI` | `ahmedabdlmail96-lab/open-ai-agents-hub` | `Anil-matcha/Open-Poe-AI` (renamed upstream) |
+| `packages/Vibe-Workflow` | `ahmedabdlmail96-lab/Vibe-Workflow` | `SamurAIGPT/Vibe-Workflow` |
+
+Both carry a `zanova-brand` branch with the 11-line colour swap. `packages/Open-AI-Design-Agent` is untouched
+and still points upstream.
+
