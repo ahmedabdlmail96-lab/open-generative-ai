@@ -31,13 +31,19 @@ in Settings and no **⚡ Local** toggle in Image Studio. Open the installed app 
 **Settings (gear) → Local Models → install the sd.cpp engine** (one click, downloaded in-app), then download a model.
 The tab and its model cards are there before the engine is installed; the engine bar just shows an Install button.
 
-Rough guide by VRAM:
+Rough guide. What matters is **free system RAM** (shared-memory GPUs have no VRAM of their own — the weights live
+in RAM), plus a bit of headroom for activations:
 
-| VRAM | Sensible choice |
+| Free RAM | Sensible choice |
 |---|---|
-| 8 GB+ | SDXL Base 1.0 (6.9 GB) or Z-Image Turbo (2.5 GB + 2.7 GB auxiliary) |
-| 6 GB | SD 1.5 family — Dreamshaper 8, Realistic Vision 5.1, Anything v5 (2.1 GB each) |
-| < 4 GB | SD 1.5 only, expect minutes per image |
+| 10 GB+ | SDXL Base 1.0 (6.9 GB) |
+| 8 GB+ | Z-Image Turbo (3.6 GB + 2.7 GB auxiliary) | 
+| 5 GB+ | SD 1.5 family — Dreamshaper 8, Realistic Vision 5.1, Anything v5 (~2 GB each) |
+| under 5 GB | SD 1.5 only at 512px, expect a minute or more per image |
+
+A full 7.7 GB laptop with Windows running (≈4 GB free) **cannot** load SDXL: the run dies with
+`unet segment 1/1 (graph) failed during workspace allocation`. On Vulkan the same machine may instead exit 0 and
+write a **blank white PNG** — see the note below.
 
 Then in **Image Studio** flip the **⚡ Local** toggle next to the model picker. No API key involved.
 
@@ -52,8 +58,16 @@ cd Wan2GP
 
 Then Settings → Local Models → Wan2GP → point at that folder → **Check**.
 
-Storage: models land in `%APPDATA%\open-generative-ai\local-ai` (`bin/`, `models/`, `tmp/`).
+Storage: models land in `%APPDATA%\zanova-studio\local-ai` (`bin/`, `models/`, `tmp/`).
 Set `OPEN_GENERATIVE_AI_LOCAL_AI_DIR` before launch to move them to another drive (recommended — they are multi-GB).
+
+Downloads are resumable and `.part` files are validated against the server's ETag + size before being promoted. A
+partial left over from an interrupted run is safe to keep; if a `.part` ends up *larger* than the remote file
+(duplicated bytes after a bad resume) the download is discarded and restarted.
+
+`electron/lib/localInference.js` guards against GPUs that silently mis-compute: after a successful exit the PNG is
+decoded and sampled, and a uniform (blank) frame triggers one retry with `--backend cpu`. If that is blank too, the
+user gets a "model does not fit in memory" error instead of a white square.
 
 ---
 

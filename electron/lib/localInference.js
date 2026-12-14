@@ -1,4 +1,4 @@
-const { ipcMain, app, BrowserWindow } = require('electron');
+const { ipcMain, app, BrowserWindow, nativeImage } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const https = require('https');
@@ -489,6 +489,33 @@ function arToDimensions(ar, modelType) {
     return map[ar] || [base, base];
 }
 
+// Some GPUs (notably Intel/Vulkan with shared memory) silently mis-compute and
+// still exit 0, writing a valid but completely uniform PNG. Detect that so the
+// caller can retry on CPU instead of showing the user a white square.
+function isDegenerateImage(buffer) {
+    try {
+        const image = nativeImage.createFromBuffer(buffer);
+        if (image.isEmpty()) return true;
+        const { width, height } = image.getSize();
+        if (!width || !height) return true;
+        const bitmap = image.toBitmap();
+        if (bitmap.length < 4) return true;
+        let min = 255;
+        let max = 0;
+        const stride = Math.max(4, Math.floor(bitmap.length / 4 / 4000) * 4);
+        for (let i = 0; i + 3 < bitmap.length; i += stride) {
+            for (let channel = 0; channel < 3; channel += 1) {
+                const value = bitmap[i + channel];
+                if (value < min) min = value;
+                if (value > max) max = value;
+            }
+        }
+        return max - min <= 4;
+    } catch {
+        return false;
+    }
+}
+
 async function generate(params, mainWindow) {
     const { LOCAL_MODEL_CATALOG, ZIMAGE_AUXILIARY } = require('./modelCatalog');
     const send = (data) => mainWindow?.webContents.send('local-ai:progress', data);
@@ -552,7 +579,7 @@ async function generate(params, mainWindow) {
     // architecture from the checkpoint itself, and passing them aborts with
     // "unknown argument" before any work starts. Nothing to add here.
 
-    return new Promise((resolve, reject) => {
+    const runOnce = (runArgs, runOutPath) => new Promise((resolve, reject) => {
         const startupStartedAt = Date.now();
         let startupHeartbeat = null;
         let samplingStarted = false;
@@ -578,10 +605,10 @@ async function generate(params, mainWindow) {
             if (!samplingStarted) sendStartupProgress();
         }, 5000);
 
-        console.log('[sd-cli] command:', BINARY_PATH, args.join(' '));
+        console.log('[sd-cli] command:', BINARY_PATH, runArgs.join(' '));
         // DYLD_LIBRARY_PATH lets macOS find libstable-diffusion.dylib next to sd-cli
         const spawnEnv = { ...process.env, DYLD_LIBRARY_PATH: BIN_DIR, LD_LIBRARY_PATH: BIN_DIR };
-        activeProcess = spawn(BINARY_PATH, args, { env: spawnEnv });
+        activeProcess = spawn(BINARY_PATH, runArgs, { env: spawnEnv });
         const progressState = { tail: '', lastStep: 0, lastTotalSteps: 0 };
         const outputLines = [];
 
@@ -613,16 +640,17 @@ async function generate(params, mainWindow) {
                 reject(new Error(`${hint}sd-cli exited (code ${code ?? 'signal'}):\n${tail}`));
                 return;
             }
-            if (!fs.existsSync(outPath)) {
+            if (!fs.existsSync(runOutPath)) {
                 reject(new Error('sd.cpp finished but no output image found'));
                 return;
             }
             try {
-                const imgBuffer = fs.readFileSync(outPath);
-                const dataUrl = `data:image/png;base64,${imgBuffer.toString('base64')}`;
-                fs.unlinkSync(outPath);
-                send({ step: steps, totalSteps: steps, status: 'done', progress: 1 });
-                resolve({ url: dataUrl, seed });
+                const imgBuffer = fs.readFileSync(runOutPath);
+                const blank = isDegenerateImage(imgBuffer);
+                const dataUrl = blank ? null : `data:image/png;base64,${imgBuffer.toString('base64')}`;
+                fs.unlinkSync(runOutPath);
+                if (!blank) send({ step: steps, totalSteps: steps, status: 'done', progress: 1 });
+                resolve({ url: dataUrl, seed, blank });
             } catch (err) {
                 reject(err);
             }
@@ -634,6 +662,27 @@ async function generate(params, mainWindow) {
             reject(err);
         });
     });
+
+    let result = await runOnce(args, outPath);
+    if (result.blank) {
+        console.warn('[local-ai] first pass rendered a blank image — retrying with --backend cpu');
+        send({
+            step: 0,
+            totalSteps: steps,
+            status: 'starting',
+            progress: 0,
+            message: 'GPU output was blank — retrying on CPU, this is slower...',
+        });
+        result = await runOnce([...args, '--backend', 'cpu'], outPath);
+        if (result.blank) {
+            throw new Error(
+                'Generation completed but the image was blank. This normally means the model does not fit in '
+                + 'available memory on this GPU. Try a smaller model (SD 1.5 or Z-Image Turbo), a lower '
+                + 'resolution, or close other apps and retry.'
+            );
+        }
+    }
+    return { url: result.url, seed: result.seed };
 }
 
 function cancelGeneration() {
