@@ -92,6 +92,17 @@ npm install
   (`app/globals.css`, `src/styles/variables.css`).
 - Name: `Zanova Studio`, `appId com.zanova.studio`, window/installer titles, i18n strings.
 - Logo: official Kufic SVGs from the brand kit in `public/brand/`, wired into the app header and key screen.
+  The desktop build has its own shell (`src/`, legacy Vite) which originally kept upstream's placeholder
+  "layers" glyph — `src/components/Header.js` (and the unused `Sidebar.js`) now carry `mark-white.svg` plus the
+  ZANOVA wordmark. Note the path is `./brand/...`, not `/brand/...`: the desktop loads `dist/index.html` over
+  `file://`, where root-absolute URLs resolve to `C:\brand\...` and silently fail.
+- Window chrome: `electron/main.js` is frameless (`titleBarStyle: 'hidden'`) with a Deep Forest `titleBarOverlay`,
+  the native menu is removed (`Menu.setApplicationMenu(null)`), and a 34px drag strip with matching padding is
+  injected on load — previously a white title bar and File/Edit/View menu sat on top of the dark UI.
+- Agents: the agent surface took its palette from each agent's own metadata (`themes[agent.theme]`), so upstream
+  demo agents rendered in lavender/blue "glossy" and introduced themselves as "by @author". A `zanova` theme now
+  exists in `packages/agents/src/components/themes.jsx`, `AiAgent.jsx` locks every agent to it (`BRAND_THEME`,
+  metadata can no longer override it), and the author line reads "by Zanova".
 - Icons: `app/icon.png`, `build/icon.png`, `public/favicon.png` (1200×1200 from the kit).
 - Type: the kit's **TBJ Cinea Sans** and **HS Ishraq** were **not supplied as font files** — the PDF has them
   outlined, not embedded, so nothing could be extracted. `Plus Jakarta Sans` renders in their place and the app
@@ -110,6 +121,13 @@ npm install
 
 ## 6. Not done / open items
 
+- **Desktop and web are two different frontends.** The installer ships the legacy Vite shell (`src/`, top nav:
+  Image, Video, Lip Sync, Cinema Studio, Workflows, Agents, MCP & CLI). The web build is the Next app
+  (`app/`, `components/StandaloneShell.js`, sidebar) and additionally owns the agent chat, workflows and i18n.
+  Both are branded, but the layouts differ and the desktop **Agents** tab is a "web only" placeholder. Making
+  them identical means having Electron serve the Next build (`output: 'standalone'`, spawn the bundled server,
+  load `http://127.0.0.1:<port>`, package `.next` + `public` instead of `dist`) — a separate piece of work with
+  its own packaging risk.
 - The MuAPI key gate is still the first screen. For a client-facing tool it should be Zanova-owned credentials
   (server-side key or your own billing) rather than exposing a third-party provider.
 - Installer is unsigned; Smart App Control will block it on machines where it is enforced.
